@@ -10,8 +10,8 @@ $contact_url = komorebi_url( 'contact' );
 <section class="hero">
 	<div class="hero-txt">
 		<p class="label">店舗・オフィスの家具と内装</p>
-		<h1>お店の「らしさ」は、<br>家具でつくれる。</h1>
-		<p class="hero-lead">開業や改装の家具と内装を、設計から制作・施工まで一社で。広さも予算も、お店に合わせて一点ずつおつくりします。</p>
+		<h1><span class="ph">お店の「らしさ」は、</span><br><span class="ph">家具でつくれる。</span></h1>
+		<p class="hero-lead"><span class="ph">開業や改装の家具と内装を、</span><span class="ph">設計から制作・施工まで一社で。</span><span class="ph">広さも予算も、</span><span class="ph">お店に合わせて一点ずつおつくりします。</span></p>
 		<div class="hero-cta"><a class="btn btn-dark btn-lg" href="<?php echo esc_url( $contact_url ); ?>">無料で相談する<span class="arw"></span></a><a class="text-link" href="<?php echo esc_url( $works_url ); ?>">施工事例を見る</a></div>
 		<ul class="hero-proof">
 			<li><b>320<small>件</small></b><span>店舗・オフィスの実績</span></li>
@@ -19,18 +19,18 @@ $contact_url = komorebi_url( 'contact' );
 			<li><b>10<small>年</small></b><span>無料点検つき</span></li>
 		</ul>
 	</div>
-	<div class="hero-visual wood-oak" role="img" aria-label="オーク材の木目">
+	<div class="hero-visual"><?php komorebi_img( 'hero', '木の家具でつくったカフェの店内', true ); ?>
 		<p class="hero-vert" aria-hidden="true">木の時間を、お店に。</p>
 	</div>
 </section>
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head"><p class="label">PROBLEM</p><h2>開業・改装の家具選びで、<br>こんなことに困っていませんか。</h2></div>
+		<div class="sec-head"><p class="label">PROBLEM</p><h2><span class="ph">開業・改装の</span><span class="ph">家具選びで、</span><br><span class="ph">こんなことに</span><span class="ph">困っていませんか。</span></h2></div>
 		<ol class="problems">
-			<li><h3>既製品だと、サイズが合わない</h3><p>あと10cm狭ければ一席増えるのに。そんな「あと少し」が、売上の差になります。</p></li>
-			<li><h3>家具と内装の業者がばらばら</h3><p>やりとりが増えるほど、イメージのずれと手間が増えていきます。</p></li>
-			<li><h3>予算と開業日に間に合うか不安</h3><p>オーダーは高い、遅い。そう思って、あきらめていませんか。</p></li>
+			<li><h3><span class="ph">既製品だと、</span><span class="ph">サイズが合わない</span></h3><p>あと10cm狭ければ一席増えるのに。そんな「あと少し」が、売上の差になります。</p></li>
+			<li><h3><span class="ph">家具と内装の</span><span class="ph">業者がばらばら</span></h3><p>やりとりが増えるほど、イメージのずれと手間が増えていきます。</p></li>
+			<li><h3><span class="ph">予算と開業日に</span><span class="ph">間に合うか不安</span></h3><p>オーダーは高い、遅い。そう思って、あきらめていませんか。</p></li>
 		</ol>
 		<p class="answer">こもれび木工なら、<em>設計・制作・施工を一つの窓口</em>でまとめてお受けします。</p>
 	</div>
@@ -40,9 +40,9 @@ $contact_url = komorebi_url( 'contact' );
 	<div class="wrap">
 		<div class="sec-head row"><div><p class="label">REASONS</p><h2>選ばれる三つの理由</h2></div><a class="text-link" href="<?php echo esc_url( komorebi_url( 'service' ) ); ?>">サービスの詳細</a></div>
 		<div class="reasons">
-			<article><div class="reason-img wood-hinoki"></div><p class="reason-n">i.</p><h3>売上から逆算する設計</h3><p>席数、動線、回転率。見た目だけでなく、お店の数字が良くなる配置からご提案します。</p></article>
-			<article><div class="reason-img wood-walnut"></div><p class="reason-n">ii.</p><h3>自社工房だからできる価格と速さ</h3><p>外注をはさまず自社の職人がつくるため、ご相談から完成まで平均6週間。中間のコストもかかりません。</p></article>
-			<article><div class="reason-img wood-cherry"></div><p class="reason-n">iii.</p><h3>開業後も続く10年点検</h3><p>ぐらつきや傷の手直しを10年間無料で。長く使うほど、お店の味になる家具を。</p></article>
+			<article><div class="reason-img"><?php komorebi_img( 'reason1', '店舗の図面と打ち合わせ' ); ?></div><p class="reason-n">i.</p><h3>売上から逆算する設計</h3><p>席数、動線、回転率。見た目だけでなく、お店の数字が良くなる配置からご提案します。</p></article>
+			<article><div class="reason-img"><?php komorebi_img( 'reason2', '自社工房での家具づくり' ); ?></div><p class="reason-n">ii.</p><h3><span class="ph">自社工房だからできる</span><span class="ph">価格と速さ</span></h3><p>外注をはさまず自社の職人がつくるため、ご相談から完成まで平均6週間。中間のコストもかかりません。</p></article>
+			<article><div class="reason-img"><?php komorebi_img( 'reason3', '鉋で家具を手直しする道具' ); ?></div><p class="reason-n">iii.</p><h3>開業後も続く10年点検</h3><p>ぐらつきや傷の手直しを10年間無料で。長く使うほど、お店の味になる家具を。</p></article>
 		</div>
 	</div>
 </section>

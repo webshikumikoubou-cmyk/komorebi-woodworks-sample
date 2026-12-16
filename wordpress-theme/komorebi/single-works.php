@@ -15,7 +15,7 @@ while ( have_posts() ) :
 <section class="sec">
 	<div class="wrap">
 		<article class="case-row">
-			<div class="case-img wood-oak"><?php komorebi_thumb(); ?></div>
+			<div class="case-img"><?php komorebi_thumb(); ?></div>
 			<div class="case-body">
 				<?php if ( $issue || $answer ) : ?>
 				<dl class="spec">

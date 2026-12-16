@@ -5,16 +5,50 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** 下層ページの見出し（パンくず・英字ラベル・h1・リード文） */
-function komorebi_page_head( $en, $title, $lead = '', $wood = 'oak' ) {
+/** 見出しを「、」「。」で区切り、スマホで言葉の途中で折れないように包む */
+function komorebi_ph( $text ) {
+	$text   = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
+	$chunks = preg_split( '/(?<=[、。])/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+	if ( count( $chunks ) < 2 ) {
+		return esc_html( $text );
+	}
+	$out = '';
+	foreach ( $chunks as $c ) {
+		$out .= '<span class="ph">' . esc_html( $c ) . '</span>';
+	}
+	return $out;
+}
+
+/** テーマ同梱の写真（img/*.jpg）を出力 */
+function komorebi_img( $key, $alt = '', $eager = false ) {
+	$file = get_template_directory() . '/img/' . $key . '.jpg';
+	$size = file_exists( $file ) ? getimagesize( $file ) : false;
+	printf(
+		'<img class="cover" src="%s" alt="%s" width="%d" height="%d" %s decoding="async">',
+		esc_url( get_template_directory_uri() . '/img/' . $key . '.jpg' ),
+		esc_attr( $alt ),
+		$size ? (int) $size[0] : 1200,
+		$size ? (int) $size[1] : 900,
+		$eager ? 'fetchpriority="high"' : 'loading="lazy"'
+	);
+}
+
+/** ページ見出しの写真（英字ラベルごとに切り替え） */
+function komorebi_head_photo( $en ) {
+	$map = array( 'SERVICE' => 'svc1', 'WORKS' => 'case-cafe', 'PRICE & FLOW' => 'reason1', 'SHOWROOM' => 'place-showroom', 'RECRUIT' => 'msg-recruit', 'CONTACT' => 'reason2' );
+	return isset( $map[ $en ] ) ? $map[ $en ] : 'phead';
+}
+
+function komorebi_page_head( $en, $title, $lead = '', $photo = '' ) {
 	?>
 	<section class="phead">
 		<div class="wrap phead-in">
 			<nav class="crumb" aria-label="パンくずリスト"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">ホーム</a> <span>/</span> <?php echo esc_html( $title ); ?></nav>
 			<p class="label"><?php echo esc_html( $en ); ?></p>
-			<h1><?php echo esc_html( $title ); ?></h1>
-			<?php if ( $lead ) : ?><p class="phead-lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
+			<h1><?php echo komorebi_ph( $title ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in komorebi_ph ?></h1>
+			<?php if ( $lead ) : ?><p class="phead-lead"><?php echo komorebi_ph( $lead ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p><?php endif; ?>
 		</div>
-		<div class="phead-wood wood-<?php echo esc_attr( $wood ); ?>" aria-hidden="true"></div>
+		<div class="phead-wood"><?php komorebi_img( $photo ? $photo : komorebi_head_photo( $en ) ); ?></div>
 	</section>
 	<?php
 }
@@ -33,15 +67,19 @@ function komorebi_case_nums( $post_id = null ) {
 }
 
 /** アイキャッチが無いときは木目の背景にする */
-function komorebi_thumb( $size = 'large' ) {
+/** アイキャッチ画像。未設定ならテーマ同梱の写真を出す */
+function komorebi_thumb( $size = 'large', $fallback = 'case-cafe' ) {
 	if ( has_post_thumbnail() ) {
-		the_post_thumbnail( $size, array( 'loading' => 'lazy', 'alt' => '' ) );
+		the_post_thumbnail( $size, array( 'loading' => 'lazy', 'alt' => '', 'class' => 'cover' ) );
+	} else {
+		komorebi_img( $fallback );
 	}
 }
 
-function komorebi_wood_class( $index ) {
-	$woods = array( 'oak', 'hinoki', 'walnut', 'cherry' );
-	return 'wood-' . $woods[ $index % 4 ];
+/** アイキャッチがない事例に、順番に同梱写真を割り当てる */
+function komorebi_default_photo( $index ) {
+	$photos = array( 'case-cafe', 'case-clinic', 'case-office', 'case-bakery', 'case-salon', 'case-home' );
+	return $photos[ $index % count( $photos ) ];
 }
 
 /** 業種名（最初の1つ） */

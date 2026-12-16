@@ -3,7 +3,7 @@
 	<div class="wrap cta-grid">
 		<div>
 			<p class="label light">CONTACT</p>
-			<h2>図面がなくても、<br>まずはお話から。</h2>
+			<h2><span class="ph">図面がなくても、</span><br><span class="ph">まずはお話から。</span></h2>
 			<p>「この広さで何席とれる？」「予算内でどこまでできる？」といったご相談から承ります。現地の採寸とご提案までは無料です。</p>
 		</div>
 		<div class="cta-actions">
